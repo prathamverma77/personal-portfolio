@@ -2,33 +2,7 @@
 
 import React from 'react';
 import { FiFolder, FiPlus, FiExternalLink, FiGithub } from 'react-icons/fi';
-
-const PROJECTS = [
-  {
-    id: 1,
-    title: 'AnonBox — Anonymous Messaging App',
-    subtitle: 'Full-Stack Application',
-    description: 'A full-stack web application that allows users to receive and send messages anonymously with secure backend API integration.',
-    liveUrl: 'https://anonbox-ruby.vercel.app/',
-    githubUrl: 'https://github.com/prathamverma77/anonbox',
-  },
-  {
-    id: 2,
-    title: 'Full-Stack E-Commerce Platform',
-    subtitle: 'E-Commerce & Admin Dashboards',
-    description: 'A complete full-stack E-Commerce web application built with Admin and User dashboards for managing product catalogs.',
-    liveUrl: 'http://github.com/prathamverma77/e-commerce-project',
-    githubUrl: 'http://github.com/prathamverma77/e-commerce-project',
-  },
-  {
-    id: 3,
-    title: 'Personal Developer Portfolio',
-    subtitle: 'Live Portfolio Website',
-    description: 'A modern, high-performance personal portfolio built with Next.js & Tailwind CSS to showcase developer experience.',
-    liveUrl: 'https://pratham-portfolio-sooty.vercel.app/',
-    githubUrl: 'https://github.com/prathamverma77/personal-portfolio',
-  },
-];
+import { PROJECTS } from '@/data/projects';
 
 export default function ProjectsDashboardPage() {
   return (
@@ -54,12 +28,23 @@ export default function ProjectsDashboardPage() {
         {PROJECTS.map((proj) => (
           <div
             key={proj.id}
-            className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-col justify-between shadow-xs"
+            className={`bg-[var(--card)] rounded-xl p-5 flex flex-col justify-between ${
+              proj.featured
+                ? 'border border-[var(--foreground)]/40 ring-1 ring-[var(--foreground)]/10 shadow-md'
+                : 'border border-[var(--border)] shadow-xs'
+            }`}
           >
             <div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] block mb-1">
-                {proj.subtitle}
-              </span>
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                  {proj.subtitle}
+                </span>
+                {proj.featured && (
+                  <span className="px-2 py-0.5 rounded-full bg-[var(--foreground)] text-[var(--background)] text-[9px] font-bold uppercase tracking-wider">
+                    Featured
+                  </span>
+                )}
+              </div>
               <h3 className="text-base font-bold text-[var(--foreground)] mb-2">
                 {proj.title}
               </h3>
@@ -69,14 +54,20 @@ export default function ProjectsDashboardPage() {
             </div>
 
             <div className="pt-3 border-t border-[var(--border)] flex items-center justify-between">
-              <a
-                href={proj.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] inline-flex items-center gap-1"
-              >
-                <FiGithub /> Repository
-              </a>
+              {proj.githubUrl ? (
+                <a
+                  href={proj.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] inline-flex items-center gap-1"
+                >
+                  <FiGithub /> Repository
+                </a>
+              ) : (
+                <span className="text-xs font-medium text-[var(--muted-foreground)]/70">
+                  Live Deployment
+                </span>
+              )}
               <a
                 href={proj.liveUrl}
                 target="_blank"
