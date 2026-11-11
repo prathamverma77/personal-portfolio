@@ -8,6 +8,7 @@ const Contact = () => {
     name: '',
     email: '',
     message: '',
+    website: '',
   });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -20,7 +21,7 @@ const Contact = () => {
       setCooldown((prev) => {
         if (prev <= 1) {
           setSubmitted(false);
-          setFormData({ name: '', email: '', message: '' });
+          setFormData({ name: '', email: '', message: '', website: '' });
           return 0;
         }
         return prev - 1;
@@ -33,8 +34,27 @@ const Contact = () => {
     e.preventDefault();
     if (loading || cooldown > 0) return;
 
-    if (formData.message.length > 500) {
-      setError(`Message cannot exceed 500 characters (currently ${formData.message.length} characters)`);
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (trimmedName.length < 2) {
+      setError('Please enter your name (at least 2 characters).');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    if (!trimmedMessage) {
+      setError('Please enter a message.');
+      return;
+    }
+
+    if (trimmedMessage.length > 500) {
+      setError(`Message cannot exceed 500 characters (currently ${trimmedMessage.length} characters)`);
       return;
     }
 
@@ -45,7 +65,12 @@ const Contact = () => {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedMessage,
+          website: formData.website,
+        }),
       });
 
       const data = await res.json();
@@ -203,6 +228,18 @@ const Contact = () => {
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Hidden honeypot field for basic spam bot filtering */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  value={formData.website}
+                  onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                  className="hidden"
+                />
+
                 {/* Error Banner */}
                 {error && (
                   <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-semibold">

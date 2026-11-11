@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { useHireMeModal } from '@/context/HireMeModalContext';
@@ -13,9 +13,46 @@ const NAV_LINKS = [
   { label: 'Experience', href: '#experience' },
 ] as const;
 
+function subscribeTheme(callback: () => void) {
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const onMediaChange = () => {
+    if (!localStorage.getItem('theme')) {
+      document.documentElement.classList.toggle('dark', media.matches);
+      callback();
+    }
+  };
+
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === 'theme') {
+      const nextDark = e.newValue === 'dark' || (!e.newValue && media.matches);
+      document.documentElement.classList.toggle('dark', nextDark);
+      callback();
+    }
+  };
+
+  window.addEventListener('theme-change', callback);
+  window.addEventListener('storage', onStorage);
+  media.addEventListener('change', onMediaChange);
+
+  return () => {
+    window.removeEventListener('theme-change', callback);
+    window.removeEventListener('storage', onStorage);
+    media.removeEventListener('change', onMediaChange);
+  };
+}
+
+function getThemeSnapshot() {
+  return document.documentElement.classList.contains('dark');
+}
+
+function getThemeServerSnapshot() {
+  return false;
+}
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const isDark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
   const { openModal } = useHireMeModal();
 
   // Scroll Progress Bar Animation
@@ -26,29 +63,11 @@ export default function Navbar() {
     restDelta: 0.001,
   });
 
-  useEffect(() => {
-    // Check saved preference or system theme preference
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      document.documentElement.classList.add('dark');
-      setIsDark(true);
-    } else {
-      document.documentElement.classList.remove('dark');
-      setIsDark(false);
-    }
-  }, []);
-
   const toggleTheme = () => {
-    if (isDark) {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
-      setIsDark(false);
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
-      setIsDark(true);
-    }
+    const nextDark = !isDark;
+    document.documentElement.classList.toggle('dark', nextDark);
+    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
+    window.dispatchEvent(new Event('theme-change'));
   };
 
   return (
@@ -101,6 +120,7 @@ export default function Navbar() {
               whileHover={{ scale: 1.08 }}
               className="p-2 rounded-[var(--radius)] text-[var(--foreground)] hover:bg-[var(--accent)] border border-[var(--border)] transition-colors cursor-pointer"
               aria-label="Toggle dark mode"
+              suppressHydrationWarning
             >
               {isDark ? '🌙' : '☀️'}
             </motion.button>
@@ -133,6 +153,7 @@ export default function Navbar() {
               whileTap={{ rotate: 180, scale: 0.85 }}
               className="p-2 rounded-[var(--radius)] text-[var(--foreground)] hover:bg-[var(--accent)] border border-[var(--border)] transition-colors"
               aria-label="Toggle dark mode"
+              suppressHydrationWarning
             >
               {isDark ? '🌙' : '☀️'}
             </motion.button>

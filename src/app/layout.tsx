@@ -13,13 +13,61 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pratham-portfolio-sooty.vercel.app";
+
+const THEME_INIT_SCRIPT = `
+  (function() {
+    try {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    } catch (e) {}
+  })();
+`;
+
 export const metadata: Metadata = {
-  title: "Pratham Verma — Portfolio",
-  description: "Personal portfolio and software engineering showcase",
-  icons: {
-    icon: "/portfolio%20pic.jpeg",
-    shortcut: "/portfolio%20pic.jpeg",
-    apple: "/portfolio%20pic.jpeg",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Pratham Verma — Full Stack Developer",
+    template: "%s | Pratham Verma",
+  },
+  description:
+    "Full Stack Developer building production-ready web applications, scalable REST APIs, and deterministic AI systems with Next.js, TypeScript, Node.js, and FastAPI.",
+  keywords: [
+    "Pratham Verma",
+    "Full Stack Developer",
+    "Next.js",
+    "TypeScript",
+    "React",
+    "Node.js",
+    "FastAPI",
+    "Software Engineer Portfolio",
+  ],
+  authors: [{ name: "Pratham Verma", url: SITE_URL }],
+  creator: "Pratham Verma",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName: "Pratham Verma — Portfolio",
+    title: "Pratham Verma — Full Stack Developer",
+    description:
+      "Full Stack Developer building production-ready web applications, scalable REST APIs, and deterministic AI systems with Next.js, TypeScript, Node.js, and FastAPI.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pratham Verma — Full Stack Developer",
+    description:
+      "Full Stack Developer building production-ready web applications, scalable REST APIs, and deterministic AI systems with Next.js, TypeScript, Node.js, and FastAPI.",
+    creator: "@Pratham39423901",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -31,8 +79,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col relative bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--foreground)] selection:text-[var(--background)]">
         <LayoutWrapper>{children}</LayoutWrapper>
       </body>
