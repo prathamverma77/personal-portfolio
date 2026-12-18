@@ -18,7 +18,7 @@ const EDUCATION_LIST: EducationItem[] = [
     institution: 'Manipal University Jaipur',
     degree: 'Master of Computer Applications (MCA)',
     period: '2026 – 2028 (Expected)',
-    status: 'Currently Pursuing — Online',
+    status: 'Currently Pursuing',
   },
   {
     id: 2,
@@ -58,11 +58,15 @@ const Education = () => {
             <motion.div
               key={edu.id}
               initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.45, delay: idx * 0.1 },
+              }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.45, delay: idx * 0.1 }}
-              whileHover={{ y: -4, transition: { duration: 0.25 } }}
-              className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 shadow-2xs hover:border-[var(--ring)] transition-all duration-200 flex flex-col justify-between gap-4"
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              whileHover={{ y: -4 }}
+              className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 shadow-2xs hover:border-[var(--ring)] transition-colors duration-200 flex flex-col justify-between gap-4"
             >
               <div className="space-y-2.5 text-center sm:text-left">
                 <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-2">

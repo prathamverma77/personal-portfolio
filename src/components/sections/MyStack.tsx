@@ -141,12 +141,16 @@ const MyStack = () => {
           {STACK_CATEGORIES.map((cat, idx) => (
             <motion.div
               key={cat.category}
-              className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 md:p-8 flex flex-col justify-between shadow-2xs hover:border-[var(--ring)] transition-all duration-300 relative group"
+              className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 md:p-8 flex flex-col justify-between shadow-2xs hover:border-[var(--ring)] transition-colors duration-200 relative group"
               initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              whileInView={{
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.5, delay: idx * 0.08 },
+              }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-              whileHover={{ y: -6, transition: { duration: 0.25 } }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+              whileHover={{ y: -6 }}
             >
               <div>
                 <h3 className="text-xl sm:text-2xl font-bold mb-2 text-[var(--foreground)] text-center md:text-left flex items-center justify-center md:justify-start gap-2">
@@ -162,11 +166,15 @@ const MyStack = () => {
                     <motion.div
                       key={skillName}
                       initial={{ opacity: 0, scale: 0.9 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
+                      whileInView={{
+                        opacity: 1,
+                        scale: 1,
+                        transition: { duration: 0.3, delay: idx * 0.05 + sIdx * 0.03 },
+                      }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.3, delay: idx * 0.05 + sIdx * 0.03 }}
+                      transition={{ duration: 0.15, ease: 'easeOut' }}
                       whileHover={{ scale: 1.04, y: -2 }}
-                      className="group/item relative p-3 rounded-[var(--radius)] bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--ring)] hover:bg-[var(--accent)] transition-all duration-200 flex items-center gap-2.5 cursor-default"
+                      className="group/item relative p-3 rounded-[var(--radius)] bg-[var(--secondary)] border border-[var(--border)] hover:border-[var(--ring)] hover:bg-[var(--accent)] transition-colors duration-150 flex items-center gap-2.5 cursor-default"
                     >
                       <span className="text-[var(--secondary-foreground)] group-hover/item:scale-110 transition-transform duration-200 flex-shrink-0">
                         {TechIcons[skillName] || (

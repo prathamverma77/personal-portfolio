@@ -26,7 +26,7 @@ const AboutMe = () => {
   return (
     <section id="about" className="scroll-mt-16 w-full py-16 md:py-24 bg-[var(--section-alt)] text-[var(--foreground)] border-t border-[var(--border)] overflow-hidden">
       {/* 2-Column Responsive Layout Grid */}
-      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1.12fr] gap-10 lg:gap-12 items-center">
         {/* Left Column: Developer Overview & Technical Scope */}
         <motion.div
           className="flex flex-col items-center md:items-start text-center md:text-left space-y-4"
@@ -72,11 +72,15 @@ const AboutMe = () => {
               <motion.div
                 key={point.title}
                 initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.4, delay: 0.2 + idx * 0.1 },
+                }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.2 + idx * 0.1 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
                 whileHover={{ y: -4, scale: 1.02 }}
-                className="p-3.5 rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] shadow-2xs hover:border-[var(--ring)] transition-all text-left flex flex-col gap-1 cursor-default group"
+                className="p-3.5 rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] shadow-2xs hover:border-[var(--ring)] transition-colors duration-200 text-left flex flex-col gap-1 cursor-default group"
               >
                 <div className="p-2 w-fit rounded-md bg-[var(--secondary)] border border-[var(--border)]/60 group-hover:scale-110 transition-transform">
                   {point.icon}
@@ -100,11 +104,12 @@ const AboutMe = () => {
           <div className="hidden dark:block absolute -inset-4 rounded-2xl bg-[radial-gradient(circle_at_center,var(--primary)/0.08_0%,transparent_70%)] blur-2xl pointer-events-none" />
 
           <motion.div
-            whileHover={{ y: -6, transition: { duration: 0.3 } }}
-            className="w-full max-w-xl rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] shadow-sm dark:shadow-2xl overflow-hidden font-mono text-sm group hover:border-[var(--ring)] transition-all duration-500 relative z-10"
+            whileHover={{ y: -6 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="w-full rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] shadow-sm dark:shadow-2xl overflow-hidden font-mono text-sm group hover:border-[var(--ring)] transition-colors duration-200 relative z-10 flex flex-col md:min-h-[440px] lg:min-h-[480px]"
           >
             {/* IDE Window Titlebar with Mac-style controls & active tab */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[var(--secondary)] border-b border-[var(--border)] text-xs">
+            <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 bg-[var(--secondary)] border-b border-[var(--border)] text-xs">
               {/* Window Action Dots */}
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
@@ -123,10 +128,10 @@ const AboutMe = () => {
             </div>
 
             {/* Code Body Container with Line Numbers & High-Contrast Syntax */}
-            <div className="p-4 sm:p-6 overflow-x-auto leading-relaxed text-[11px] sm:text-xs md:text-[13px]">
-              <div className="flex gap-3 sm:gap-4 min-w-max">
+            <div className="flex-1 flex items-center p-5 sm:p-7 md:p-8 overflow-x-auto leading-7 sm:leading-8 text-xs sm:text-[13px] md:text-sm">
+              <div className="flex gap-4 sm:gap-5 min-w-max">
                 {/* Line Numbers Sidebar */}
-                <div className="select-none text-[var(--muted-foreground)]/75 text-right space-y-1 font-mono">
+                <div className="select-none text-[var(--muted-foreground)]/75 text-right space-y-1.5 font-mono">
                   <div>1</div>
                   <div>2</div>
                   <div>3</div>
@@ -139,7 +144,7 @@ const AboutMe = () => {
                 </div>
 
                 {/* TypeScript Code Representation */}
-                <div className="space-y-1 font-mono whitespace-nowrap">
+                <div className="space-y-1.5 font-mono whitespace-nowrap">
                   <div>
                     <span className="text-indigo-700 dark:text-indigo-400 font-semibold">const</span>{' '}
                     <span className="text-[var(--foreground)] font-semibold">developer</span>{' '}
@@ -200,6 +205,12 @@ const AboutMe = () => {
                   </div>
                 </div>
               </div>
+            </div>
+
+            {/* IDE Status Footer */}
+            <div className="flex items-center justify-between px-4 sm:px-5 py-2.5 bg-[var(--secondary)] border-t border-[var(--border)] text-[11px] text-[var(--muted-foreground)] font-sans">
+              <span>TypeScript • Strict</span>
+              <span>Ln 9, Col 3</span>
             </div>
           </motion.div>
         </motion.div>

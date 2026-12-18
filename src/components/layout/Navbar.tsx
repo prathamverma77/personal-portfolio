@@ -91,7 +91,7 @@ export default function Navbar() {
               onClick={openModal}
               whileHover={{ scale: 1.04, y: -1 }}
               whileTap={{ scale: 0.96 }}
-              className="ml-2 px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-all shadow-xs cursor-pointer"
+              className="ml-2 px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-opacity duration-150 shadow-xs cursor-pointer"
             >
               Hire Me
             </motion.button>
@@ -103,7 +103,7 @@ export default function Navbar() {
             <motion.button
               onClick={openModal}
               whileTap={{ scale: 0.95 }}
-              className="px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-all shadow-xs cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-opacity duration-150 shadow-xs cursor-pointer"
             >
               Hire Me
             </motion.button>

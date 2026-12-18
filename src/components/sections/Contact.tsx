@@ -306,7 +306,7 @@ const Contact = () => {
                   disabled={loading || cooldown > 0}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-3 px-6 rounded-[var(--radius)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition-all disabled:opacity-50 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-6 rounded-[var(--radius)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold text-sm hover:opacity-90 transition-opacity duration-150 disabled:opacity-50 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {loading ? (
                     <>

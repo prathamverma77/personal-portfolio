@@ -275,7 +275,7 @@ export default function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                       disabled={loading || cooldown > 0}
                       whileHover={{ scale: 1.03 }}
                       whileTap={{ scale: 0.97 }}
-                      className="px-6 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-all disabled:opacity-50 shadow-md inline-flex items-center gap-2 cursor-pointer"
+                      className="px-6 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-opacity duration-150 disabled:opacity-50 shadow-md inline-flex items-center gap-2 cursor-pointer"
                     >
                       {loading ? (
                         <>

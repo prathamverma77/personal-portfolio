@@ -43,8 +43,9 @@ const ExpTimeline = () => {
 
               {/* Experience Content Card */}
               <motion.div
-                whileHover={{ y: -5, transition: { duration: 0.25 } }}
-                className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 md:p-8 shadow-2xs hover:border-[var(--ring)] transition-all duration-200"
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+                className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 md:p-8 shadow-2xs hover:border-[var(--ring)] transition-colors duration-200"
               >
                 {/* Header: Role, Organisation, Employment Type & Time Period */}
                 <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left justify-between gap-3 mb-5 pb-4 border-b border-[var(--border)]">

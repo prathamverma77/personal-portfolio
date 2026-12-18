@@ -39,16 +39,20 @@ const Projects = () => {
             return (
               <motion.div
                 key={project.id}
-                className={`bg-[var(--card)] text-[var(--card-foreground)] rounded-[var(--radius)] p-6 flex flex-col justify-between transition-all duration-300 group relative overflow-hidden ${
+                className={`bg-[var(--card)] text-[var(--card-foreground)] rounded-[var(--radius)] p-6 flex flex-col justify-between transition-colors duration-200 group relative overflow-hidden ${
                   isFeatured
                     ? 'border border-[var(--primary)]/50 ring-1 ring-[var(--primary)]/15 shadow-sm dark:shadow-xl hover:border-[var(--primary)]'
                     : 'border border-[var(--border)] shadow-2xs hover:border-[var(--ring)]'
                 }`}
                 initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.5, delay: idx * 0.1 },
+                }}
                 viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                whileHover={{ y: -8, transition: { type: 'spring', stiffness: 300, damping: 20 } }}
+                transition={{ type: 'spring', stiffness: 350, damping: 24 }}
+                whileHover={{ y: -8 }}
               >
                 {isFeatured && (
                   <>
@@ -184,7 +188,7 @@ const Projects = () => {
                       rel="noopener noreferrer"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className={`w-full py-2.5 px-4 rounded-[var(--radius)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 transition-all group/btn cursor-pointer ${
+                      className={`w-full py-2.5 px-4 rounded-[var(--radius)] bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs inline-flex items-center justify-center gap-2 hover:opacity-90 transition-opacity duration-150 group/btn cursor-pointer ${
                         isFeatured ? 'shadow-md' : 'shadow-xs'
                       }`}
                     >

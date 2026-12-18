@@ -115,7 +115,7 @@ const Hero = () => {
                             onClick={openModal}
                             whileHover={{ scale: 1.05, y: -2 }}
                             whileTap={{ scale: 0.96 }}
-                            className="bg-[var(--primary)] text-[var(--primary-foreground)] font-bold px-6 py-3 rounded-[var(--radius)] text-base hover:opacity-90 transition-all shadow-xs dark:shadow-md inline-flex items-center gap-2 cursor-pointer"
+                            className="bg-[var(--primary)] text-[var(--primary-foreground)] font-bold px-6 py-3 rounded-[var(--radius)] text-base hover:opacity-90 transition-opacity duration-150 shadow-xs dark:shadow-md inline-flex items-center gap-2 cursor-pointer"
                         >
                             Hire Me
                         </motion.button>
@@ -126,7 +126,7 @@ const Hero = () => {
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05, y: -2 }}
                             whileTap={{ scale: 0.96 }}
-                            className="bg-[var(--card)] text-[var(--foreground)] font-medium px-6 py-3 rounded-[var(--radius)] text-base border border-[var(--border)] hover:bg-[var(--accent)] hover:border-[var(--ring)] transition-all inline-flex items-center gap-2 cursor-pointer shadow-2xs"
+                            className="bg-[var(--card)] text-[var(--foreground)] font-medium px-6 py-3 rounded-[var(--radius)] text-base border border-[var(--border)] hover:bg-[var(--accent)] hover:border-[var(--ring)] transition-colors duration-150 inline-flex items-center gap-2 cursor-pointer shadow-2xs"
                         >
                             Resume <FiArrowUpRight className="text-lg" />
                         </motion.a>
@@ -141,7 +141,7 @@ const Hero = () => {
                             rel="noopener noreferrer"
                             whileHover={{ y: -3, scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-all shadow-2xs"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-colors duration-150 shadow-2xs"
                         >
                             <FiGithub className="text-base" /> GitHub
                         </motion.a>
@@ -152,7 +152,7 @@ const Hero = () => {
                             rel="noopener noreferrer"
                             whileHover={{ y: -3, scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-all shadow-2xs"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-colors duration-150 shadow-2xs"
                         >
                             <FiLinkedin className="text-base text-[var(--foreground)]" /> LinkedIn
                         </motion.a>
@@ -163,7 +163,7 @@ const Hero = () => {
                             rel="noopener noreferrer"
                             whileHover={{ y: -3, scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-all shadow-2xs"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-colors duration-150 shadow-2xs"
                         >
                             <FiTwitter className="text-base text-[var(--foreground)]" /> Twitter / X
                         </motion.a>
@@ -172,7 +172,7 @@ const Hero = () => {
                             href="mailto:prathamverma1980@gmail.com"
                             whileHover={{ y: -3, scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-all shadow-2xs"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-colors duration-150 shadow-2xs"
                         >
                             <FiMail className="text-base text-[var(--foreground)]" /> Email
                         </motion.a>
@@ -184,7 +184,7 @@ const Hero = () => {
                     initial={{ opacity: 0, scale: 0.85 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative w-full max-w-xs flex justify-center"
+                    className="relative w-full max-w-sm lg:max-w-md flex justify-center lg:justify-end shrink-0"
                 >
                     {/* Breathing Ambient Radial Shadow (dark mode only) */}
                     <motion.div
@@ -210,7 +210,7 @@ const Hero = () => {
                             duration: 6,
                             ease: 'easeInOut',
                         }}
-                        className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-[290px] md:h-[290px] rounded-full overflow-hidden ring-2 ring-[var(--border)] dark:ring-1 shadow-sm dark:shadow-2xl transition-all duration-700 ease-out hover:ring-[var(--ring)] group cursor-pointer"
+                        className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-[320px] md:h-[320px] lg:w-[360px] lg:h-[360px] rounded-full overflow-hidden ring-2 ring-[var(--border)] dark:ring-1 shadow-sm dark:shadow-2xl transition-colors duration-300 hover:ring-[var(--ring)] group"
                     >
                         <img
                             src="/portfolio%20pic.jpeg"
