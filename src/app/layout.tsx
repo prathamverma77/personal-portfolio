@@ -19,33 +19,36 @@ const THEME_INIT_SCRIPT = `
   (function() {
     try {
       var saved = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (saved === 'dark' || (!saved && prefersDark)) {
-        document.documentElement.classList.add('dark');
-      } else {
+      if (saved === 'light') {
         document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
       }
-    } catch (e) {}
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+    }
   })();
 `;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Pratham Verma — Full Stack Developer",
+    default: "Pratham Verma | Software Engineer — Full Stack",
     template: "%s | Pratham Verma",
   },
   description:
-    "Full Stack Developer building production-ready web applications, scalable REST APIs, and deterministic AI systems with Next.js, TypeScript, Node.js, and FastAPI.",
+    "Pratham Verma is a Software Engineer specializing in full-stack development, backend engineering, real-time applications, and database-driven systems using Next.js, TypeScript, Node.js, and FastAPI.",
   keywords: [
     "Pratham Verma",
-    "Full Stack Developer",
+    "Software Engineer",
+    "Full-Stack Development",
+    "Backend Engineering",
     "Next.js",
     "TypeScript",
-    "React",
     "Node.js",
     "FastAPI",
-    "Software Engineer Portfolio",
+    "PostgreSQL",
+    "Redis",
   ],
   authors: [{ name: "Pratham Verma", url: SITE_URL }],
   creator: "Pratham Verma",
@@ -54,15 +57,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: "Pratham Verma — Portfolio",
-    title: "Pratham Verma — Full Stack Developer",
+    title: "Pratham Verma — Software Engineer",
     description:
-      "Full Stack Developer building production-ready web applications, scalable REST APIs, and deterministic AI systems with Next.js, TypeScript, Node.js, and FastAPI.",
+      "Explore my professional experience, software engineering projects, and technical expertise in full-stack development, backend architecture, and real-time systems.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pratham Verma — Full Stack Developer",
+    title: "Pratham Verma — Software Engineer",
     description:
-      "Full Stack Developer building production-ready web applications, scalable REST APIs, and deterministic AI systems with Next.js, TypeScript, Node.js, and FastAPI.",
+      "Explore my professional experience, software engineering projects, and technical expertise in full-stack development, backend architecture, and real-time systems.",
     creator: "@Pratham39423901",
   },
   robots: {

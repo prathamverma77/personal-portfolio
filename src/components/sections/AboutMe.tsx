@@ -6,29 +6,29 @@ import { FiCode, FiServer, FiDatabase } from 'react-icons/fi';
 
 const HIGHLIGHT_POINTS = [
   {
-    icon: <FiCode className="text-base text-sky-500" />,
-    title: 'Modern Frontends',
+    icon: <FiCode className="text-base text-sky-700 dark:text-sky-400" />,
+    title: 'Full-Stack Engineering',
     desc: 'Next.js, React, TypeScript',
   },
   {
-    icon: <FiServer className="text-base text-emerald-500" />,
-    title: 'Scalable APIs',
-    desc: 'Node.js, Express, FastAPI',
+    icon: <FiServer className="text-base text-emerald-700 dark:text-emerald-400" />,
+    title: 'Backend & Real-Time Systems',
+    desc: 'Node.js, FastAPI, WebSockets, Redis',
   },
   {
-    icon: <FiDatabase className="text-base text-amber-500" />,
-    title: 'Robust Databases',
-    desc: 'MongoDB, MySQL, Cloudflare R2',
+    icon: <FiDatabase className="text-base text-amber-700 dark:text-amber-400" />,
+    title: 'Databases & Infrastructure',
+    desc: 'PostgreSQL, MongoDB, Docker',
   },
 ];
 
 const AboutMe = () => {
   return (
-    <section id="about" className="w-full py-16 md:py-24 bg-transparent text-[var(--foreground)] border-t border-[var(--border)]/50 overflow-hidden">
+    <section id="about" className="scroll-mt-16 w-full py-16 md:py-24 bg-[var(--section-alt)] text-[var(--foreground)] border-t border-[var(--border)] overflow-hidden">
       {/* 2-Column Responsive Layout Grid */}
       <div className="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         {/* Left Column: Developer Overview & Technical Scope */}
-        <motion.div 
+        <motion.div
           className="flex flex-col items-center md:items-start text-center md:text-left space-y-4"
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -36,7 +36,7 @@ const AboutMe = () => {
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
           <span className="text-sm font-semibold tracking-wider uppercase text-[var(--muted-foreground)]">
-            Background & Mindset
+            Background &amp; Mindset
           </span>
 
           {/* Section Heading */}
@@ -44,19 +44,26 @@ const AboutMe = () => {
             About Me
           </h2>
 
-          {/* Paragraph 1: Role Overview & Full-Stack Capabilities */}
-          <p className="text-base md:text-lg text-[var(--muted-foreground)] leading-relaxed">
-            I&apos;m a <span className="text-[var(--foreground)] font-semibold">Full Stack Developer</span> who enjoys building complete web applications—not just the UI, but the APIs, database logic, authentication, file handling, and deployment behind them.
+          {/* Paragraph 1 */}
+          <p className="text-base md:text-lg text-[var(--body-text)] leading-relaxed">
+            I am a <span className="text-[var(--foreground)] font-semibold">Software Engineer</span> specializing in full-stack development, with professional experience building and deploying web applications across frontend and backend systems.
           </p>
 
-          {/* Paragraph 2: Core Technologies & Production Tools */}
-          <p className="text-base md:text-lg text-[var(--muted-foreground)] leading-relaxed">
-            I&apos;ve worked with <span className="text-[var(--foreground)] font-medium">Next.js, React, TypeScript, Node.js, Express,</span> and <span className="text-[var(--foreground)] font-medium">Python/FastAPI</span>, building applications backed by <span className="text-[var(--foreground)] font-medium">MongoDB</span> and <span className="text-[var(--foreground)] font-medium">MySQL</span> and integrating services such as <span className="text-[var(--foreground)] font-medium">Cloudflare R2</span> and third-party APIs.
+          {/* Paragraph 2 */}
+          <p className="text-base md:text-lg text-[var(--body-text)] leading-relaxed">
+            My work involves developing REST APIs, designing database schemas, implementing authentication and authorization, integrating third-party services, and translating complex business requirements into functional applications.
           </p>
 
-          {/* Paragraph 3: Current Career Focus & Trajectory */}
-          <p className="text-base md:text-lg text-[var(--muted-foreground)] leading-relaxed">
-            I&apos;m currently focused on becoming a stronger <span className="text-[var(--foreground)] font-semibold underline decoration-zinc-500/30 underline-offset-4">backend-oriented engineer</span>—improving my API design, database architecture, system design, and problem-solving skills while continuing to build production applications.
+          {/* Paragraph 3 */}
+          <p className="text-base md:text-lg text-[var(--body-text)] leading-relaxed">
+            I have worked on multi-role platforms, centralized backend architectures, and real-time collaborative systems using technologies such as{' '}
+            <span className="text-[var(--foreground)] font-medium">Next.js, TypeScript, FastAPI, Node.js, PostgreSQL, MongoDB, Redis,</span> and{' '}
+            <span className="text-[var(--foreground)] font-medium">Docker</span>.
+          </p>
+
+          {/* Paragraph 4 */}
+          <p className="text-base md:text-lg text-[var(--body-text)] leading-relaxed">
+            I am particularly interested in <span className="text-[var(--foreground)] font-semibold underline decoration-[var(--border)] underline-offset-4">backend engineering, system design, database architecture</span>, and building reliable software systems. I continuously strengthen my engineering fundamentals while developing practical applications.
           </p>
 
           {/* Interactive Feature Highlight Cards */}
@@ -69,35 +76,35 @@ const AboutMe = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.2 + idx * 0.1 }}
                 whileHover={{ y: -4, scale: 1.02 }}
-                className="p-3.5 rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] shadow-xs hover:border-[var(--foreground)]/30 transition-all text-left flex flex-col gap-1 cursor-default group"
+                className="p-3.5 rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] shadow-2xs hover:border-[var(--ring)] transition-all text-left flex flex-col gap-1 cursor-default group"
               >
-                <div className="p-2 w-fit rounded-md bg-[var(--accent)] group-hover:scale-110 transition-transform">
+                <div className="p-2 w-fit rounded-md bg-[var(--secondary)] border border-[var(--border)]/60 group-hover:scale-110 transition-transform">
                   {point.icon}
                 </div>
                 <h4 className="text-xs font-bold text-[var(--foreground)] mt-1">{point.title}</h4>
-                <p className="text-[11px] text-[var(--muted-foreground)]">{point.desc}</p>
+                <p className="text-[11px] text-[var(--body-text)] leading-snug">{point.desc}</p>
               </motion.div>
             ))}
           </div>
         </motion.div>
 
         {/* Right Column: Visual Workspace IDE Code Panel */}
-        <motion.div 
-          className="flex justify-center items-center relative"
+        <motion.div
+          className="flex justify-center items-center relative w-full"
           initial={{ opacity: 0, x: 30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6, ease: 'easeOut', delay: 0.15 }}
         >
-          {/* Subtle Ambient Glow behind the IDE */}
-          <div className="absolute -inset-4 rounded-2xl bg-[radial-gradient(circle_at_center,var(--primary)/0.08_0%,transparent_70%)] blur-2xl pointer-events-none" />
+          {/* Subtle Ambient Glow behind the IDE (dark mode only) */}
+          <div className="hidden dark:block absolute -inset-4 rounded-2xl bg-[radial-gradient(circle_at_center,var(--primary)/0.08_0%,transparent_70%)] blur-2xl pointer-events-none" />
 
           <motion.div
             whileHover={{ y: -6, transition: { duration: 0.3 } }}
-            className="w-full max-w-lg rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] shadow-2xl overflow-hidden font-mono text-sm group hover:border-[var(--foreground)]/30 transition-all duration-500 relative z-10"
+            className="w-full max-w-xl rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] shadow-sm dark:shadow-2xl overflow-hidden font-mono text-sm group hover:border-[var(--ring)] transition-all duration-500 relative z-10"
           >
             {/* IDE Window Titlebar with Mac-style controls & active tab */}
-            <div className="flex items-center justify-between px-4 py-3 bg-[var(--accent)]/50 border-b border-[var(--border)] text-xs">
+            <div className="flex items-center justify-between px-4 py-3 bg-[var(--secondary)] border-b border-[var(--border)] text-xs">
               {/* Window Action Dots */}
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500/80 inline-block" />
@@ -105,21 +112,21 @@ const AboutMe = () => {
                 <span className="w-3 h-3 rounded-full bg-emerald-500/80 inline-block" />
               </div>
               {/* Active Tab Badge */}
-              <div className="flex items-center gap-2 px-3 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-medium text-xs shadow-xs">
-                <span className="text-sky-500 font-bold">TS</span> pratham.ts
+              <div className="flex items-center gap-2 px-3 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] font-medium text-xs shadow-2xs">
+                <span className="text-sky-700 dark:text-sky-400 font-bold">TS</span> pratham.ts
               </div>
               {/* File Encoding / Live Status Dot */}
-              <div className="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)] font-sans">
+              <div className="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)] font-sans font-medium">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 UTF-8
               </div>
             </div>
 
-            {/* Code Body Container with Line Numbers & Monochrome Syntax */}
-            <div className="p-4 sm:p-6 overflow-x-auto leading-relaxed text-xs sm:text-sm">
-              <div className="flex gap-4">
+            {/* Code Body Container with Line Numbers & High-Contrast Syntax */}
+            <div className="p-4 sm:p-6 overflow-x-auto leading-relaxed text-[11px] sm:text-xs md:text-[13px]">
+              <div className="flex gap-3 sm:gap-4 min-w-max">
                 {/* Line Numbers Sidebar */}
-                <div className="select-none text-[var(--muted-foreground)]/40 text-right space-y-1 font-mono text-xs">
+                <div className="select-none text-[var(--muted-foreground)]/75 text-right space-y-1 font-mono">
                   <div>1</div>
                   <div>2</div>
                   <div>3</div>
@@ -132,46 +139,64 @@ const AboutMe = () => {
                 </div>
 
                 {/* TypeScript Code Representation */}
-                <div className="space-y-1 font-mono">
+                <div className="space-y-1 font-mono whitespace-nowrap">
                   <div>
-                    <span className="text-indigo-500 dark:text-indigo-400 font-semibold">const</span>{" "}
-                    <span className="text-[var(--foreground)] font-semibold">developer</span>{" "}
-                    <span className="text-[var(--muted-foreground)]">=</span>{" "}
-                    <span className="text-amber-500 dark:text-amber-400">&#123;</span>
+                    <span className="text-indigo-700 dark:text-indigo-400 font-semibold">const</span>{' '}
+                    <span className="text-[var(--foreground)] font-semibold">developer</span>{' '}
+                    <span className="text-[var(--muted-foreground)]">=</span>{' '}
+                    <span className="text-amber-700 dark:text-amber-400">&#123;</span>
                   </div>
                   <div className="pl-4">
-                    <span className="text-sky-500 dark:text-sky-400 font-medium">role:</span>{" "}
-                    <span className="text-emerald-500 dark:text-emerald-400 font-medium">&quot;Full Stack Developer&quot;</span>,
+                    <span className="text-sky-700 dark:text-sky-400 font-medium">role:</span>{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Software Engineer&quot;</span>,
                   </div>
                   <div className="pl-4">
-                    <span className="text-sky-500 dark:text-sky-400 font-medium">frontend:</span>{" "}
-                    <span className="text-amber-500 dark:text-amber-400">[</span>
-                    <span className="text-emerald-500 dark:text-emerald-400 font-medium">&quot;Next.js&quot;</span>,{" "}
-                    <span className="text-emerald-500 dark:text-emerald-400 font-medium">&quot;TypeScript&quot;</span>
-                    <span className="text-amber-500 dark:text-amber-400">]</span>,
+                    <span className="text-sky-700 dark:text-sky-400 font-medium">specialization:</span>{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Full-Stack Development&quot;</span>,
                   </div>
                   <div className="pl-4">
-                    <span className="text-sky-500 dark:text-sky-400 font-medium">backend:</span>{" "}
-                    <span className="text-amber-500 dark:text-amber-400">[</span>
-                    <span className="text-emerald-500 dark:text-emerald-400 font-medium">&quot;Node.js&quot;</span>,{" "}
-                    <span className="text-emerald-500 dark:text-emerald-400 font-medium">&quot;FastAPI&quot;</span>
-                    <span className="text-amber-500 dark:text-amber-400">]</span>,
+                    <span className="text-sky-700 dark:text-sky-400 font-medium">frontend:</span>{' '}
+                    <span className="text-amber-700 dark:text-amber-400">[</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Next.js&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;React&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;TypeScript&quot;</span>
+                    <span className="text-amber-700 dark:text-amber-400">]</span>,
                   </div>
                   <div className="pl-4">
-                    <span className="text-sky-500 dark:text-sky-400 font-medium">database:</span>{" "}
-                    <span className="text-amber-500 dark:text-amber-400">[</span>
-                    <span className="text-emerald-500 dark:text-emerald-400 font-medium">&quot;MongoDB&quot;</span>,{" "}
-                    <span className="text-emerald-500 dark:text-emerald-400 font-medium">&quot;SQL&quot;</span>
-                    <span className="text-amber-500 dark:text-amber-400">]</span>,
+                    <span className="text-sky-700 dark:text-sky-400 font-medium">backend:</span>{' '}
+                    <span className="text-amber-700 dark:text-amber-400">[</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Node.js&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;FastAPI&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Bun&quot;</span>
+                    <span className="text-amber-700 dark:text-amber-400">]</span>,
                   </div>
                   <div className="pl-4">
-                    <span className="text-sky-500 dark:text-sky-400 font-medium">focus:</span>{" "}
-                    <span className="text-emerald-500 dark:text-emerald-400 font-medium">&quot;Fullstack Engineering&quot;</span>
+                    <span className="text-sky-700 dark:text-sky-400 font-medium">databases:</span>{' '}
+                    <span className="text-amber-700 dark:text-amber-400">[</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;PostgreSQL&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;MongoDB&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Redis&quot;</span>
+                    <span className="text-amber-700 dark:text-amber-400">]</span>,
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-sky-700 dark:text-sky-400 font-medium">tools:</span>{' '}
+                    <span className="text-amber-700 dark:text-amber-400">[</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Docker&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Turborepo&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Git&quot;</span>
+                    <span className="text-amber-700 dark:text-amber-400">]</span>,
+                  </div>
+                  <div className="pl-4">
+                    <span className="text-sky-700 dark:text-sky-400 font-medium">interests:</span>{' '}
+                    <span className="text-amber-700 dark:text-amber-400">[</span>
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;Backend Engineering&quot;</span>,{' '}
+                    <span className="text-emerald-700 dark:text-emerald-400 font-medium">&quot;System Design&quot;</span>
+                    <span className="text-amber-700 dark:text-amber-400">]</span>
                   </div>
                   <div>
-                    <span className="text-amber-500 dark:text-amber-400">&#125;</span>;
+                    <span className="text-amber-700 dark:text-amber-400">&#125;</span>;
                     {/* Animated Blinking Cursor */}
-                    <span className="inline-block w-2 h-4 ml-1.5 bg-indigo-500 dark:bg-indigo-400 animate-pulse align-middle" />
+                    <span className="inline-block w-2 h-4 ml-1.5 bg-indigo-700 dark:bg-indigo-400 animate-pulse align-middle" />
                   </div>
                 </div>
               </div>

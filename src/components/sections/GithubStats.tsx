@@ -1,15 +1,16 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useSyncExternalStore } from 'react';
 import { GitHubCalendar } from 'react-github-calendar';
+import { useTheme } from '@/hooks/useTheme';
 
 const explicitGreenTheme = {
   light: [
-    '#e4e4e7', // Level 0 (no contributions)
-    '#15803d', // Level 1 (deep bold green)
-    '#22c55e', // Level 2 (rich green)
-    '#4ade80', // Level 3 (vibrant emerald green)
-    '#86efac', // Level 4 (glowing light green)
+    '#E3E3DC', // Level 0 (warm neutral matching badge/secondary token)
+    '#9be9a8', // Level 1 (soft green)
+    '#40c463', // Level 2 (medium green)
+    '#30a14e', // Level 3 (rich green)
+    '#216e39', // Level 4 (deep green)
   ],
   dark: [
     '#27272a', // Level 0 (zinc gray)
@@ -20,34 +21,41 @@ const explicitGreenTheme = {
   ],
 };
 
-const GithubStats = () => {
-  const [mounted, setMounted] = useState(false);
+const emptySubscribe = () => () => {};
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+const GithubStats = () => {
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
+  const { isDark } = useTheme();
 
   return (
-    <section className="w-full py-16 md:py-24 bg-transparent text-[var(--foreground)] border-t border-[var(--border)]/50">
+    <section className="w-full py-16 md:py-24 bg-[var(--background)] text-[var(--foreground)] border-t border-[var(--border)]">
       <div className="max-w-6xl mx-auto px-4">
         {/* Header */}
         <div className="flex flex-col items-center md:items-start text-center md:text-left mb-12">
           <span className="text-sm font-semibold tracking-wider uppercase text-[var(--muted-foreground)] mb-2">
-            Open Source & Activity
+            Open Source &amp; Code
           </span>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-[var(--foreground)]">
-            GitHub Contributions
+            Development Activity
           </h2>
+          <p className="text-sm md:text-base text-[var(--body-text)] mt-2">
+            GitHub contributions and ongoing development activity.
+          </p>
         </div>
 
         {/* Calendar Card Container */}
-        <div className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 md:p-8 flex flex-col items-center justify-center overflow-x-auto shadow-sm min-h-[160px]">
+        <div className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 md:p-8 flex flex-col items-center justify-center overflow-x-auto shadow-2xs min-h-[160px]">
           {mounted ? (
             <GitHubCalendar
               username="prathamverma77"
               blockSize={13}
               blockMargin={4}
               fontSize={13}
+              colorScheme={isDark ? 'dark' : 'light'}
               theme={explicitGreenTheme}
             />
           ) : (

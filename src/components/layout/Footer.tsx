@@ -5,9 +5,9 @@ import { motion } from 'framer-motion';
 
 const Footer = () => {
   return (
-    <footer className="w-full py-8 bg-transparent text-[var(--muted-foreground)] border-t border-[var(--border)]/50 transition-colors duration-200">
+    <footer className="w-full py-8 bg-[var(--background)] text-[var(--muted-foreground)] border-t border-[var(--border)] transition-colors duration-200">
       <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium text-center sm:text-left">
-        <p>© {new Date().getFullYear()} Pratham Verma. Built with Next.js & Tailwind CSS.</p>
+        <p>© {new Date().getFullYear()} Pratham Verma. Built with Next.js and Tailwind CSS.</p>
 
         <div className="flex items-center justify-center gap-4">
           <motion.a

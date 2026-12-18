@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FiX, FiSend, FiMail, FiUser, FiMessageSquare } from 'react-icons/fi';
+import { FiX, FiSend, FiMail, FiUser, FiMessageSquare, FiCheckCircle } from 'react-icons/fi';
 
 interface HireMeModalProps {
   isOpen: boolean;
@@ -164,20 +164,20 @@ export default function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
                     transition={{ type: 'spring', stiffness: 350, damping: 15 }}
-                    className="text-4xl"
+                    className="text-4xl flex justify-center text-emerald-600 dark:text-emerald-400"
                   >
-                    ✅
+                    <FiCheckCircle />
                   </motion.div>
                   <h3 className="text-xl font-bold text-[var(--foreground)]">Message Delivered!</h3>
-                  <p className="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-xs mx-auto leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--body-text)] max-w-xs mx-auto leading-relaxed">
                     Thank you for reaching out. Your inquiry has been sent directly to my dashboard inbox.
                   </p>
 
                   {/* Countdown Timer Badge */}
                   <div className="pt-2 flex items-center justify-center">
-                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)]">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)]">
                       <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                      Modal closes in <span className="font-bold text-sky-500">{cooldown}s</span>
+                      Modal closes in <span className="font-bold text-[var(--foreground)]">{cooldown}s</span>
                     </div>
                   </div>
                 </motion.div>
@@ -197,61 +197,64 @@ export default function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
 
                   {/* Error Banner */}
                   {error && (
-                    <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-semibold">
+                    <div className="p-3 rounded-lg bg-red-50 dark:bg-rose-500/10 border border-red-300 dark:border-rose-500/30 text-red-700 dark:text-rose-400 text-xs font-semibold">
                       {error}
                     </div>
                   )}
 
                   {/* Name Input */}
                   <div>
-                    <label className="block text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-1.5 flex items-center gap-1.5">
+                    <label htmlFor="modal-name" className="block text-xs font-semibold text-[var(--secondary-foreground)] uppercase mb-1.5 flex items-center gap-1.5">
                       <FiUser className="text-xs" /> Name
                     </label>
                     <input
+                      id="modal-name"
                       type="text"
                       required
                       placeholder="Your Full Name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] text-xs sm:text-sm focus:outline-none focus:border-[var(--foreground)] transition-colors"
+                      className="w-full px-4 py-2.5 rounded-lg bg-[var(--input-bg)] border border-[var(--input)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:border-[var(--ring)] transition-colors"
                     />
                   </div>
 
                   {/* Email Input */}
                   <div>
-                    <label className="block text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-1.5 flex items-center gap-1.5">
+                    <label htmlFor="modal-email" className="block text-xs font-semibold text-[var(--secondary-foreground)] uppercase mb-1.5 flex items-center gap-1.5">
                       <FiMail className="text-xs" /> Email Address
                     </label>
                     <input
+                      id="modal-email"
                       type="email"
                       required
                       placeholder="you@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] text-xs sm:text-sm focus:outline-none focus:border-[var(--foreground)] transition-colors"
+                      className="w-full px-4 py-2.5 rounded-lg bg-[var(--input-bg)] border border-[var(--input)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:border-[var(--ring)] transition-colors"
                     />
                   </div>
 
                   {/* Message Input */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="block text-xs font-semibold text-[var(--muted-foreground)] uppercase flex items-center gap-1.5">
+                      <label htmlFor="modal-message" className="block text-xs font-semibold text-[var(--secondary-foreground)] uppercase flex items-center gap-1.5">
                         <FiMessageSquare className="text-xs" /> Message
                       </label>
                       <span className={`text-[11px] font-mono ${
-                        formData.message.length > 500 ? 'text-rose-500 font-bold' : 'text-[var(--muted-foreground)]'
+                        formData.message.length > 500 ? 'text-red-600 dark:text-rose-400 font-bold' : 'text-[var(--muted-foreground)]'
                       }`}>
                         {formData.message.length} / 500 chars
                       </span>
                     </div>
                     <textarea
+                      id="modal-message"
                       required
                       maxLength={500}
                       rows={4}
                       placeholder="Describe your project, role, or inquiry (max 500 characters)..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] text-xs sm:text-sm focus:outline-none focus:border-[var(--foreground)] transition-colors resize-none"
+                      className="w-full px-4 py-2.5 rounded-lg bg-[var(--input-bg)] border border-[var(--input)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:border-[var(--ring)] transition-colors resize-none"
                     />
                   </div>
 

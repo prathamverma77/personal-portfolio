@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { FiMail, FiMapPin, FiCheckCircle } from 'react-icons/fi';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -90,7 +91,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="w-full py-16 md:py-24 bg-transparent text-[var(--foreground)] border-t border-[var(--border)]/50 overflow-hidden">
+    <section id="contact" className="scroll-mt-16 w-full py-16 md:py-24 bg-[var(--section-alt)] text-[var(--foreground)] border-t border-[var(--border)] overflow-hidden">
       <div className="max-w-6xl mx-auto px-4">
         {/* Header */}
         <motion.div 
@@ -117,17 +118,17 @@ const Contact = () => {
             viewport={{ once: true, margin: '-50px' }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-base md:text-lg text-[var(--muted-foreground)] leading-relaxed">
-              I am currently open to new opportunities, freelance projects, and collaborations. Have a question or want to work together? Feel free to send a message!
+            <p className="text-base md:text-lg text-[var(--body-text)] leading-relaxed">
+              I&apos;m currently open to Software Engineer, Full-Stack Developer, and Backend Developer opportunities. If you&apos;re hiring, working on an interesting engineering problem, or interested in collaborating, feel free to get in touch.
             </p>
 
             <div className="space-y-4 pt-2">
               <motion.div 
                 whileHover={{ x: 6, transition: { duration: 0.2 } }}
-                className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 p-4 rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] text-center sm:text-left shadow-xs hover:border-[var(--foreground)]/30 transition-colors cursor-default"
+                className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 p-4 rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] text-center sm:text-left shadow-2xs hover:border-[var(--ring)] transition-colors cursor-default"
               >
-                <div className="p-2.5 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--foreground)] text-lg">
-                  ✉️
+                <div className="p-2.5 rounded-[var(--radius)] bg-[var(--secondary)] border border-[var(--border)]/60 text-[var(--foreground)] text-lg">
+                  <FiMail />
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase">Email</h4>
@@ -139,15 +140,15 @@ const Contact = () => {
 
               <motion.div 
                 whileHover={{ x: 6, transition: { duration: 0.2 } }}
-                className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 p-4 rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] text-center sm:text-left shadow-xs hover:border-[var(--foreground)]/30 transition-colors cursor-default"
+                className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 p-4 rounded-[var(--radius)] bg-[var(--card)] border border-[var(--border)] text-center sm:text-left shadow-2xs hover:border-[var(--ring)] transition-colors cursor-default"
               >
-                <div className="p-2.5 rounded-[var(--radius)] bg-[var(--accent)] text-[var(--foreground)] text-lg">
-                  📍
+                <div className="p-2.5 rounded-[var(--radius)] bg-[var(--secondary)] border border-[var(--border)]/60 text-[var(--foreground)] text-lg">
+                  <FiMapPin />
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase">Location</h4>
                   <p className="text-sm font-medium text-[var(--foreground)]">
-                    India
+                    New Delhi, India
                   </p>
                 </div>
               </motion.div>
@@ -155,7 +156,7 @@ const Contact = () => {
 
             {/* Social Links */}
             <div className="pt-2">
-              <h4 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-3 text-center lg:text-left">Follow & Connect</h4>
+              <h4 className="text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-3 text-center lg:text-left">Follow &amp; Connect</h4>
               <div className="flex flex-wrap justify-center lg:justify-start gap-3">
                 <motion.a
                   href="https://github.com/prathamverma77"
@@ -163,7 +164,7 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   whileHover={{ y: -3, scale: 1.05 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-4 py-2 text-xs font-semibold rounded-[var(--radius)] bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--background)] hover:border-[var(--foreground)]/40 transition-colors shadow-2xs cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold rounded-[var(--radius)] bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] hover:border-[var(--ring)] transition-colors shadow-2xs cursor-pointer"
                 >
                   GitHub
                 </motion.a>
@@ -173,7 +174,7 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   whileHover={{ y: -3, scale: 1.05 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-4 py-2 text-xs font-semibold rounded-[var(--radius)] bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--background)] hover:border-[var(--foreground)]/40 transition-colors shadow-2xs cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold rounded-[var(--radius)] bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] hover:border-[var(--ring)] transition-colors shadow-2xs cursor-pointer"
                 >
                   LinkedIn
                 </motion.a>
@@ -183,7 +184,7 @@ const Contact = () => {
                   rel="noopener noreferrer"
                   whileHover={{ y: -3, scale: 1.05 }}
                   whileTap={{ scale: 0.96 }}
-                  className="px-4 py-2 text-xs font-semibold rounded-[var(--radius)] bg-[var(--accent)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--background)] hover:border-[var(--foreground)]/40 transition-colors shadow-2xs cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold rounded-[var(--radius)] bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] hover:bg-[var(--accent)] hover:border-[var(--ring)] transition-colors shadow-2xs cursor-pointer"
                 >
                   Twitter / X
                 </motion.a>
@@ -193,7 +194,7 @@ const Contact = () => {
 
           {/* Right Column: Contact Form */}
           <motion.div 
-            className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 md:p-8 shadow-sm hover:border-[var(--foreground)]/20 transition-colors"
+            className="bg-[var(--card)] text-[var(--card-foreground)] border border-[var(--border)] rounded-[var(--radius)] p-6 md:p-8 shadow-2xs hover:border-[var(--ring)] transition-colors"
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-50px' }}
@@ -209,20 +210,20 @@ const Contact = () => {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 350, damping: 15 }}
-                  className="text-4xl"
+                  className="text-4xl flex justify-center text-emerald-600 dark:text-emerald-400"
                 >
-                  ✅
+                  <FiCheckCircle />
                 </motion.div>
                 <h3 className="text-xl font-bold text-[var(--foreground)]">Message Sent Successfully!</h3>
-                <p className="text-sm text-[var(--muted-foreground)] max-w-sm mx-auto leading-relaxed">
+                <p className="text-sm text-[var(--body-text)] max-w-sm mx-auto leading-relaxed">
                   Thank you for reaching out. Your inquiry has been delivered directly to my dashboard inbox.
                 </p>
 
                 {/* Countdown Timer Badge */}
                 <div className="pt-4 flex items-center justify-center">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--accent)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)]">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--secondary)] border border-[var(--border)] text-xs font-mono text-[var(--foreground)]">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    Form resets in <span className="font-bold text-sky-500">{cooldown}s</span>
+                    Form resets in <span className="font-bold text-[var(--foreground)]">{cooldown}s</span>
                   </div>
                 </div>
               </motion.div>
@@ -242,13 +243,13 @@ const Contact = () => {
 
                 {/* Error Banner */}
                 {error && (
-                  <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-semibold">
+                  <div className="p-3 rounded-lg bg-red-50 dark:bg-rose-500/10 border border-red-300 dark:border-rose-500/30 text-red-700 dark:text-rose-400 text-xs font-semibold">
                     {error}
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="name" className="block text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-2">
+                  <label htmlFor="name" className="block text-xs font-semibold text-[var(--secondary-foreground)] uppercase mb-2">
                     Name
                   </label>
                   <input
@@ -258,12 +259,12 @@ const Contact = () => {
                     placeholder="Your Name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-[var(--radius)] bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
+                    className="w-full px-4 py-2.5 rounded-[var(--radius)] bg-[var(--input-bg)] border border-[var(--input)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:border-[var(--ring)] transition-colors"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-2">
+                  <label htmlFor="email" className="block text-xs font-semibold text-[var(--secondary-foreground)] uppercase mb-2">
                     Email Address
                   </label>
                   <input
@@ -273,17 +274,17 @@ const Contact = () => {
                     placeholder="you@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-[var(--radius)] bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
+                    className="w-full px-4 py-2.5 rounded-[var(--radius)] bg-[var(--input-bg)] border border-[var(--input)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:border-[var(--ring)] transition-colors"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <label htmlFor="message" className="block text-xs font-semibold text-[var(--muted-foreground)] uppercase">
+                    <label htmlFor="message" className="block text-xs font-semibold text-[var(--secondary-foreground)] uppercase">
                       Message
                     </label>
                     <span className={`text-[11px] font-mono ${
-                      formData.message.length > 500 ? 'text-rose-500 font-bold' : 'text-[var(--muted-foreground)]'
+                      formData.message.length > 500 ? 'text-red-600 dark:text-rose-400 font-bold' : 'text-[var(--muted-foreground)]'
                     }`}>
                       {formData.message.length} / 500 chars
                     </span>
@@ -296,7 +297,7 @@ const Contact = () => {
                     placeholder="Your message here (max 500 characters)..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-[var(--radius)] bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--muted-foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors resize-none"
+                    className="w-full px-4 py-2.5 rounded-[var(--radius)] bg-[var(--input-bg)] border border-[var(--input)] text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring)] focus:border-[var(--ring)] transition-colors resize-none"
                   />
                 </div>
 

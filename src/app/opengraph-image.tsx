@@ -1,13 +1,13 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'Pratham Verma — Full Stack Developer Portfolio';
+export const alt = 'Pratham Verma — Software Engineer Portfolio';
 export const size = {
   width: 1200,
   height: 630,
 };
 export const contentType = 'image/png';
 
-const STACK_PILLS = ['Next.js', 'TypeScript', 'React', 'Node.js', 'FastAPI', 'MongoDB'];
+const STACK_PILLS = ['TypeScript', 'Next.js', 'Node.js', 'FastAPI', 'PostgreSQL', 'Redis'];
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -72,7 +72,7 @@ export default function OpenGraphImage() {
                 backgroundColor: '#10b981',
               }}
             />
-            <span>Available for projects &amp; roles</span>
+            <span>Open to Software Engineering Opportunities</span>
           </div>
         </div>
 
@@ -103,7 +103,7 @@ export default function OpenGraphImage() {
               letterSpacing: '-0.01em',
             }}
           >
-            Full Stack Developer
+            Software Engineer — Full Stack
           </div>
           <div
             style={{
@@ -113,7 +113,7 @@ export default function OpenGraphImage() {
               marginTop: 8,
             }}
           >
-            Building production-ready Next.js applications, scalable REST APIs, and deterministic AI-powered systems.
+            Building end-to-end web applications, backend services, real-time systems, and database-driven architectures.
           </div>
         </div>
 
@@ -162,4 +162,3 @@ export default function OpenGraphImage() {
     { ...size }
   );
 }
-

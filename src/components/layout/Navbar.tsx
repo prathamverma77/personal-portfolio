@@ -1,9 +1,11 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
+import { FiSun, FiMoon, FiMenu, FiX } from 'react-icons/fi';
 import { useHireMeModal } from '@/context/HireMeModalContext';
+import { useTheme } from '@/hooks/useTheme';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#hero' },
@@ -11,48 +13,12 @@ const NAV_LINKS = [
   { label: 'Tech Stack', href: '#stack' },
   { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Contact', href: '#contact' },
 ] as const;
-
-function subscribeTheme(callback: () => void) {
-  const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-  const onMediaChange = () => {
-    if (!localStorage.getItem('theme')) {
-      document.documentElement.classList.toggle('dark', media.matches);
-      callback();
-    }
-  };
-
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === 'theme') {
-      const nextDark = e.newValue === 'dark' || (!e.newValue && media.matches);
-      document.documentElement.classList.toggle('dark', nextDark);
-      callback();
-    }
-  };
-
-  window.addEventListener('theme-change', callback);
-  window.addEventListener('storage', onStorage);
-  media.addEventListener('change', onMediaChange);
-
-  return () => {
-    window.removeEventListener('theme-change', callback);
-    window.removeEventListener('storage', onStorage);
-    media.removeEventListener('change', onMediaChange);
-  };
-}
-
-function getThemeSnapshot() {
-  return document.documentElement.classList.contains('dark');
-}
-
-function getThemeServerSnapshot() {
-  return false;
-}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const isDark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
+  const { isDark, toggleTheme } = useTheme();
   const { openModal } = useHireMeModal();
 
   // Scroll Progress Bar Animation
@@ -62,13 +28,6 @@ export default function Navbar() {
     damping: 30,
     restDelta: 0.001,
   });
-
-  const toggleTheme = () => {
-    const nextDark = !isDark;
-    document.documentElement.classList.toggle('dark', nextDark);
-    localStorage.setItem('theme', nextDark ? 'dark' : 'light');
-    window.dispatchEvent(new Event('theme-change'));
-  };
 
   return (
     <>
@@ -82,7 +41,7 @@ export default function Navbar() {
         initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}
-        className="sticky top-0 z-50 bg-[var(--background)]/80 backdrop-blur-md text-[var(--foreground)] border-b border-[var(--border)] transition-colors duration-200"
+        className="sticky top-0 z-50 bg-[var(--navbar)] dark:bg-[var(--background)]/80 dark:backdrop-blur-md text-[var(--foreground)] border-b border-[var(--border)] transition-colors duration-200"
       >
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           {/* Brand Logo */}
@@ -100,14 +59,14 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Links, Theme Toggle & Hire Me CTA */}
-          <div className="hidden md:flex items-center gap-2 text-sm font-medium">
+          <div className="hidden md:flex items-center gap-1.5 text-sm font-medium">
             {NAV_LINKS.map((link) => (
               <motion.a
                 key={link.href}
                 href={link.href}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.97 }}
-                className="px-3 py-2 rounded-[var(--radius)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors text-xs font-semibold"
+                className="px-3 py-2 rounded-[var(--radius)] text-[var(--body-text)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors text-xs font-semibold"
               >
                 {link.label}
               </motion.a>
@@ -117,19 +76,21 @@ export default function Navbar() {
             <motion.button
               onClick={toggleTheme}
               whileTap={{ rotate: 180, scale: 0.85 }}
-              whileHover={{ scale: 1.08 }}
-              className="p-2 rounded-[var(--radius)] text-[var(--foreground)] hover:bg-[var(--accent)] border border-[var(--border)] transition-colors cursor-pointer"
+              whileHover={{ scale: 1.06 }}
+              className="ml-1 p-2 rounded-[var(--radius)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--accent)] border border-[var(--border)] transition-colors cursor-pointer"
               aria-label="Toggle dark mode"
               suppressHydrationWarning
             >
-              {isDark ? '🌙' : '☀️'}
+              <span suppressHydrationWarning>
+                {isDark ? <FiMoon className="text-sm" /> : <FiSun className="text-sm" />}
+              </span>
             </motion.button>
 
             {/* Desktop Hire Me CTA */}
             <motion.button
               onClick={openModal}
-              whileHover={{ scale: 1.05, y: -1 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.04, y: -1 }}
+              whileTap={{ scale: 0.96 }}
               className="ml-2 px-4 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 transition-all shadow-xs cursor-pointer"
             >
               Hire Me
@@ -151,21 +112,23 @@ export default function Navbar() {
             <motion.button
               onClick={toggleTheme}
               whileTap={{ rotate: 180, scale: 0.85 }}
-              className="p-2 rounded-[var(--radius)] text-[var(--foreground)] hover:bg-[var(--accent)] border border-[var(--border)] transition-colors"
+              className="p-2 rounded-[var(--radius)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--accent)] border border-[var(--border)] transition-colors cursor-pointer"
               aria-label="Toggle dark mode"
               suppressHydrationWarning
             >
-              {isDark ? '🌙' : '☀️'}
+              <span suppressHydrationWarning>
+                {isDark ? <FiMoon className="text-sm" /> : <FiSun className="text-sm" />}
+              </span>
             </motion.button>
 
             {/* Hamburger Menu Toggle */}
             <motion.button
               onClick={() => setIsOpen(!isOpen)}
               whileTap={{ scale: 0.9 }}
-              className="p-2 rounded-[var(--radius)] text-[var(--foreground)] hover:bg-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors"
+              className="p-2 rounded-[var(--radius)] text-[var(--foreground)] hover:bg-[var(--accent)] border border-transparent hover:border-[var(--border)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)] transition-colors cursor-pointer"
               aria-label="Toggle navigation menu"
             >
-              {isOpen ? '✕' : '☰'}
+              {isOpen ? <FiX className="text-base" /> : <FiMenu className="text-base" />}
             </motion.button>
           </div>
         </div>
@@ -178,7 +141,7 @@ export default function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: 'easeInOut' }}
-              className="md:hidden border-t border-[var(--border)] bg-[var(--popover)] text-[var(--popover-foreground)] px-4 py-3 flex flex-col gap-2 text-sm font-medium overflow-hidden"
+              className="md:hidden border-t border-[var(--border)] bg-[var(--popover)] text-[var(--popover-foreground)] px-4 py-3 flex flex-col gap-1.5 text-sm font-medium overflow-hidden"
             >
               {NAV_LINKS.map((link, idx) => (
                 <motion.a
@@ -188,7 +151,7 @@ export default function Navbar() {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.04 }}
-                  className="px-3 py-2 rounded-[var(--radius)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors"
+                  className="px-3 py-2 rounded-[var(--radius)] text-[var(--body-text)] hover:text-[var(--foreground)] hover:bg-[var(--accent)] transition-colors"
                 >
                   {link.label}
                 </motion.a>

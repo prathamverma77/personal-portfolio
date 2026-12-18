@@ -53,17 +53,17 @@ const Hero = () => {
     };
 
     return (
-        <section id="hero" className="w-full min-h-[90vh] lg:min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center relative bg-transparent text-[var(--foreground)] overflow-hidden py-12 lg:py-8">
-            {/* Ambient Background Depth Layers */}
+        <section id="hero" className="w-full min-h-[90vh] lg:min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center relative bg-[var(--background)] text-[var(--foreground)] overflow-hidden py-12 lg:py-8">
+            {/* Ambient Background Depth Layers (dark mode only) */}
             {/* Layer 1: Subtle grid overlay with a centered radial vignette mask */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_50%,transparent_100%)] pointer-events-none" />
+            <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_50%,transparent_100%)] pointer-events-none" />
 
-            {/* Layer 2: Soft radial ambient glow anchored top-center */}
+            {/* Layer 2: Soft radial ambient glow anchored top-center (dark mode only) */}
             <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.2, ease: 'easeOut' }}
-                className="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[radial-gradient(ellipse_at_center,var(--primary)/0.12_0%,transparent_70%)] blur-3xl pointer-events-none"
+                className="hidden dark:block absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[radial-gradient(ellipse_at_center,var(--primary)/0.12_0%,transparent_70%)] blur-3xl pointer-events-none"
             />
 
             {/* Main Content Layout Container */}
@@ -76,16 +76,16 @@ const Hero = () => {
                     className="max-w-2xl text-center lg:text-left"
                 >
                     {/* Live Availability Pill */}
-                    <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-semibold mb-4 shadow-xs">
+                    <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#BDD1BF] dark:border-[var(--border)] bg-[#E3EDE4] dark:bg-[var(--card)] text-xs font-semibold mb-4 shadow-2xs">
                         <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500/60 dark:bg-emerald-400 opacity-75" />
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-700 dark:bg-emerald-500" />
                         </span>
-                        <span className="text-[var(--muted-foreground)]">Available for projects & roles</span>
+                        <span className="text-[#234E2E] dark:text-[var(--muted-foreground)]">Open to Software Engineering Opportunities</span>
                     </motion.div>
 
                     {/* Greeting Header */}
-                    <motion.p variants={itemVariants} className="text-base sm:text-lg md:text-xl font-medium text-[var(--primary)] mb-0.5 sm:mb-2">
+                    <motion.p variants={itemVariants} className="text-base sm:text-lg md:text-xl font-medium text-[var(--body-text)] mb-0.5 sm:mb-2">
                         Hi, I&apos;m
                     </motion.p>
 
@@ -95,16 +95,17 @@ const Hero = () => {
                     </motion.h1>
 
                     {/* Primary Role / Title */}
-                    <motion.h2 variants={itemVariants} className="text-lg sm:text-2xl font-semibold text-[var(--muted-foreground)] mb-4 sm:mb-6 tracking-wide">
-                        Full Stack Developer
+                    <motion.h2 variants={itemVariants} className="text-lg sm:text-2xl font-semibold text-[var(--body-text)] mb-4 sm:mb-6 tracking-wide">
+                        Software Engineer — Full Stack
                     </motion.h2>
 
                     {/* Short Introduction Paragraph */}
-                    <motion.p variants={itemVariants} className="text-sm sm:text-lg text-[var(--muted-foreground)] mb-6 sm:mb-8 leading-relaxed max-w-xl">
-                        I build <span className="text-[var(--foreground)] font-semibold underline decoration-zinc-500/30 underline-offset-4">production-ready</span> web applications,
-                        from modern Next.js frontends to scalable
-                        REST APIs and backend services using
-                        Node.js and FastAPI.
+                    <motion.p variants={itemVariants} className="text-sm sm:text-lg text-[var(--body-text)] mb-6 sm:mb-8 leading-relaxed max-w-xl">
+                        I build end-to-end web applications, from modern frontend interfaces to backend services, real-time systems, and database-driven architectures. My primary stack includes{' '}
+                        <span className="text-[var(--foreground)] font-medium">TypeScript</span>,{' '}
+                        <span className="text-[var(--foreground)] font-medium">Next.js</span>,{' '}
+                        <span className="text-[var(--foreground)] font-medium">Node.js</span>, and{' '}
+                        <span className="text-[var(--foreground)] font-medium">Python/FastAPI</span>.
                     </motion.p>
 
                     {/* Call to Action (CTA) Buttons */}
@@ -114,7 +115,7 @@ const Hero = () => {
                             onClick={openModal}
                             whileHover={{ scale: 1.05, y: -2 }}
                             whileTap={{ scale: 0.96 }}
-                            className="bg-[var(--primary)] text-[var(--primary-foreground)] font-bold px-6 py-3 rounded-[var(--radius)] text-base hover:opacity-90 transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
+                            className="bg-[var(--primary)] text-[var(--primary-foreground)] font-bold px-6 py-3 rounded-[var(--radius)] text-base hover:opacity-90 transition-all shadow-xs dark:shadow-md inline-flex items-center gap-2 cursor-pointer"
                         >
                             Hire Me
                         </motion.button>
@@ -125,7 +126,7 @@ const Hero = () => {
                             rel="noopener noreferrer"
                             whileHover={{ scale: 1.05, y: -2 }}
                             whileTap={{ scale: 0.96 }}
-                            className="bg-[var(--background)] text-[var(--foreground)] font-medium px-6 py-3 rounded-[var(--radius)] text-base border border-[var(--border)] hover:bg-[var(--accent)] hover:border-[var(--foreground)]/40 transition-all inline-flex items-center gap-2 cursor-pointer shadow-xs"
+                            className="bg-[var(--card)] text-[var(--foreground)] font-medium px-6 py-3 rounded-[var(--radius)] text-base border border-[var(--border)] hover:bg-[var(--accent)] hover:border-[var(--ring)] transition-all inline-flex items-center gap-2 cursor-pointer shadow-2xs"
                         >
                             Resume <FiArrowUpRight className="text-lg" />
                         </motion.a>
@@ -140,7 +141,7 @@ const Hero = () => {
                             rel="noopener noreferrer"
                             whileHover={{ y: -3, scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--background)]/60 hover:bg-[var(--accent)] hover:border-[var(--foreground)]/40 text-[var(--foreground)] transition-all shadow-xs"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-all shadow-2xs"
                         >
                             <FiGithub className="text-base" /> GitHub
                         </motion.a>
@@ -151,7 +152,7 @@ const Hero = () => {
                             rel="noopener noreferrer"
                             whileHover={{ y: -3, scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--background)]/60 hover:bg-[var(--accent)] hover:border-[var(--foreground)]/40 text-[var(--foreground)] transition-all shadow-xs"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-all shadow-2xs"
                         >
                             <FiLinkedin className="text-base text-[var(--foreground)]" /> LinkedIn
                         </motion.a>
@@ -162,7 +163,7 @@ const Hero = () => {
                             rel="noopener noreferrer"
                             whileHover={{ y: -3, scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--background)]/60 hover:bg-[var(--accent)] hover:border-[var(--foreground)]/40 text-[var(--foreground)] transition-all shadow-xs"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-all shadow-2xs"
                         >
                             <FiTwitter className="text-base text-[var(--foreground)]" /> Twitter / X
                         </motion.a>
@@ -171,7 +172,7 @@ const Hero = () => {
                             href="mailto:prathamverma1980@gmail.com"
                             whileHover={{ y: -3, scale: 1.04 }}
                             whileTap={{ scale: 0.96 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--background)]/60 hover:bg-[var(--accent)] hover:border-[var(--foreground)]/40 text-[var(--foreground)] transition-all shadow-xs"
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--accent)] hover:border-[var(--ring)] text-[var(--foreground)] transition-all shadow-2xs"
                         >
                             <FiMail className="text-base text-[var(--foreground)]" /> Email
                         </motion.a>
@@ -185,7 +186,7 @@ const Hero = () => {
                     transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className="relative w-full max-w-xs flex justify-center"
                 >
-                    {/* Breathing Ambient Radial Shadow */}
+                    {/* Breathing Ambient Radial Shadow (dark mode only) */}
                     <motion.div
                         animate={{
                             scale: [1, 1.15, 1],
@@ -196,7 +197,7 @@ const Hero = () => {
                             duration: 5,
                             ease: 'easeInOut',
                         }}
-                        className="absolute -inset-6 sm:-inset-10 rounded-full bg-[radial-gradient(circle_at_center,var(--foreground)/0.12_0%,transparent_70%)] blur-2xl pointer-events-none"
+                        className="hidden dark:block absolute -inset-6 sm:-inset-10 rounded-full bg-[radial-gradient(circle_at_center,var(--foreground)/0.12_0%,transparent_70%)] blur-2xl pointer-events-none"
                     />
 
                     {/* Floating Profile Image Container */}
@@ -209,7 +210,7 @@ const Hero = () => {
                             duration: 6,
                             ease: 'easeInOut',
                         }}
-                        className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-[290px] md:h-[290px] rounded-full overflow-hidden ring-1 ring-[var(--border)] shadow-2xl transition-all duration-700 ease-out hover:ring-[var(--foreground)]/40 group cursor-pointer"
+                        className="relative w-40 h-40 sm:w-56 sm:h-56 md:w-[290px] md:h-[290px] rounded-full overflow-hidden ring-2 ring-[var(--border)] dark:ring-1 shadow-sm dark:shadow-2xl transition-all duration-700 ease-out hover:ring-[var(--ring)] group cursor-pointer"
                     >
                         <img
                             src="/portfolio%20pic.jpeg"

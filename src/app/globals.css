@@ -1,68 +1,109 @@
 @import "tailwindcss";
 
+/* Bind Tailwind's `dark:` variant to the `.dark` class toggled by Navbar/useTheme */
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
 }
 
-/* Minimalist Monochrome Theme Variables (Black + White + Gray) */
+/* Warm-Neutral Editorial Light Theme & Minimalist Dark Theme Tokens */
 
 :root {
-  --background: #ffffff;
-  --foreground: #09090b;
-  --muted: #f4f4f5;
-  --muted-foreground: #52525b;
-  --brand-accent: #18181b;
-  --popover: #ffffff;
-  --popover-foreground: #09090b;
-  --card: #ffffff;
-  --card-foreground: #09090b;
-  --border: #e4e4e7;
-  --input: #e4e4e7;
-  --primary: #18181b;
-  --primary-foreground: #fafafa;
-  --secondary: #f4f4f5;
-  --secondary-foreground: #18181b;
-  --accent: #f4f4f5;
-  --accent-foreground: #18181b;
-  --destructive: #ef4444;
-  --destructive-foreground: #fafafa;
-  --ring: #18181b;
-  --chart-1: #18181b;
-  --chart-2: #71717a;
-  --chart-3: #a1a1aa;
-  --chart-4: #d4d4d8;
-  --chart-5: #e4e4e7;
+  --background: #F0F0EB;
+  --foreground: #171717;
+
+  --navbar: #F8F8F4;
+  --section-alt: #E6E6DF;
+
+  --card: #FAFAF7;
+  --card-foreground: #171717;
+
+  --popover: #FAFAF7;
+  --popover-foreground: #171717;
+
+  --secondary: #E3E3DC;
+  --secondary-foreground: #171717;
+
+  --muted: #E3E3DC;
+  --muted-foreground: #686862;
+
+  --body-text: #525252;
+
+  --border: #D0D0C8;
+  --input: #D0D0C8;
+  --input-bg: #FFFFFF;
+
+  --primary: #20201E;
+  --primary-foreground: #FFFFFF;
+
+  --accent: #DCDCD4;
+  --accent-foreground: #171717;
+
+  --brand-accent: #171717;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --ring: #686862;
+
+  --chart-1: #171717;
+  --chart-2: #525252;
+  --chart-3: #686862;
+  --chart-4: #D0D0C8;
+  --chart-5: #E3E3DC;
   --radius: 0.5rem;
 }
 
 .dark {
   --background: #09090b;
   --foreground: #fafafa;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --brand-accent: #ffffff;
-  --popover: #09090b;
-  --popover-foreground: #fafafa;
+
+  --navbar: #09090b;
+  --section-alt: #09090b;
+
   --card: #18181b;
   --card-foreground: #fafafa;
-  --border: #27272a;
-  --input: #27272a;
-  --primary: #fafafa;
-  --primary-foreground: #18181b;
+
+  --popover: #09090b;
+  --popover-foreground: #fafafa;
+
   --secondary: #27272a;
   --secondary-foreground: #fafafa;
+
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+
+  --body-text: #a1a1aa;
+
+  --border: #27272a;
+  --input: #27272a;
+  --input-bg: #09090b;
+
+  --primary: #fafafa;
+  --primary-foreground: #18181b;
+
   --accent: #27272a;
   --accent-foreground: #fafafa;
+
+  --brand-accent: #ffffff;
   --destructive: #7f1d1d;
   --destructive-foreground: #fafafa;
   --ring: #d4d4d8;
+
+  --chart-1: #fafafa;
+  --chart-2: #a1a1aa;
+  --chart-3: #71717a;
+  --chart-4: #3f3f46;
+  --chart-5: #27272a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-navbar: var(--navbar);
+  --color-section-alt: var(--section-alt);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-body-text: var(--body-text);
   --color-brand-accent: var(--brand-accent);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
@@ -70,6 +111,7 @@ html {
   --color-card-foreground: var(--card-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-input-bg: var(--input-bg);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
