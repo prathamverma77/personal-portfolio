@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { motion, Variants } from 'framer-motion';
 import { FiGithub, FiLinkedin, FiMail, FiArrowUpRight, FiTwitter, FiChevronDown } from 'react-icons/fi';
 import { useHireMeModal } from '@/context/HireMeModalContext';
@@ -9,8 +10,8 @@ import { useHireMeModal } from '@/context/HireMeModalContext';
  * Hero Section Component
  * 
  * Main landing section featuring developer introduction, bio summary,
- * call-to-action buttons, social contact links, and a styled profile image
- * container with radial ambient glow effects and Framer Motion micro-interactions.
+ * call-to-action buttons, social contact links, and a minimalist
+ * 3D clay developer avatar portrait.
  */
 const Hero = () => {
     const { openModal } = useHireMeModal();
@@ -54,18 +55,6 @@ const Hero = () => {
 
     return (
         <section id="hero" className="w-full min-h-[90vh] lg:min-h-[calc(100vh-4rem)] flex flex-col justify-between items-center relative bg-[var(--background)] text-[var(--foreground)] overflow-hidden py-12 lg:py-8">
-            {/* Ambient Background Depth Layers (dark mode only) */}
-            {/* Layer 1: Subtle grid overlay with a centered radial vignette mask */}
-            <div className="hidden dark:block absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_50%,transparent_100%)] pointer-events-none" />
-
-            {/* Layer 2: Soft radial ambient glow anchored top-center (dark mode only) */}
-            <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1.2, ease: 'easeOut' }}
-                className="hidden dark:block absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-[radial-gradient(ellipse_at_center,var(--primary)/0.12_0%,transparent_70%)] blur-3xl pointer-events-none"
-            />
-
             {/* Main Content Layout Container */}
             <div className="relative z-10 w-full max-w-6xl mx-auto px-4 flex flex-col-reverse lg:flex-row items-center justify-between gap-8 lg:gap-12 my-auto">
                 {/* Left Column: Developer Information & Bio */}
@@ -179,47 +168,21 @@ const Hero = () => {
                     </motion.div>
                 </motion.div>
 
-                {/* Right Column: Profile Image Display with Floating Animation */}
+                {/* Right Column: Minimalist 3D Developer Avatar */}
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.85 }}
+                    initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                    className="relative w-full max-w-sm lg:max-w-md flex justify-center lg:justify-end shrink-0"
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
+                    className="relative w-56 h-56 sm:w-68 sm:h-68 md:w-[320px] md:h-[320px] lg:w-[360px] lg:h-[360px] rounded-full overflow-hidden border border-[var(--border)] bg-[#ECEBE7] shadow-xs dark:shadow-sm shrink-0"
                 >
-                    {/* Breathing Ambient Radial Shadow (dark mode only) */}
-                    <motion.div
-                        animate={{
-                            scale: [1, 1.15, 1],
-                            opacity: [0.3, 0.6, 0.3],
-                        }}
-                        transition={{
-                            repeat: Infinity,
-                            duration: 5,
-                            ease: 'easeInOut',
-                        }}
-                        className="hidden dark:block absolute -inset-6 sm:-inset-10 rounded-full bg-[radial-gradient(circle_at_center,var(--foreground)/0.12_0%,transparent_70%)] blur-2xl pointer-events-none"
+                    <Image
+                        src="/avatar-3d.jpg"
+                        alt="Pratham Verma 3D clay developer avatar"
+                        fill
+                        priority
+                        sizes="(max-width: 640px) 224px, (max-width: 768px) 272px, (max-width: 1024px) 320px, 360px"
+                        className="object-cover object-center"
                     />
-
-                    {/* Floating Profile Image Container */}
-                    <motion.div
-                        animate={{
-                            y: [-6, 6, -6],
-                        }}
-                        transition={{
-                            repeat: Infinity,
-                            duration: 6,
-                            ease: 'easeInOut',
-                        }}
-                        className="relative w-48 h-48 sm:w-64 sm:h-64 md:w-[320px] md:h-[320px] lg:w-[360px] lg:h-[360px] rounded-full overflow-hidden ring-2 ring-[var(--border)] dark:ring-1 shadow-sm dark:shadow-2xl transition-colors duration-300 hover:ring-[var(--ring)] group"
-                    >
-                        <img
-                            src="/portfolio%20pic.jpeg"
-                            alt="Pratham Verma"
-                            className="w-full h-full object-cover object-[center_55%] scale-135 transition-transform duration-700 ease-out group-hover:scale-140"
-                        />
-                        {/* Radial overlay for smooth edge blending */}
-                        <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-[var(--foreground)]/10 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_65%,var(--background)/0.25_100%)]" />
-                    </motion.div>
                 </motion.div>
             </div>
 
