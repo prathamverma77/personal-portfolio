@@ -15,6 +15,24 @@ const geistMono = Geist_Mono({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://pratham-portfolio-sooty.vercel.app";
 
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Pratham Verma",
+  url: SITE_URL,
+  jobTitle: "Software Engineer — Full Stack",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "New Delhi",
+    addressCountry: "IN",
+  },
+  sameAs: [
+    "https://github.com/prathamverma77",
+    "https://www.linkedin.com/in/prathamverma77/",
+    "https://x.com/Pratham39423901",
+  ],
+};
+
 const THEME_INIT_SCRIPT = `
   (function() {
     try {
@@ -87,6 +105,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_JSON_LD) }}
+        />
       </head>
       <body className="min-h-full flex flex-col relative bg-[var(--background)] text-[var(--foreground)] selection:bg-[var(--foreground)] selection:text-[var(--background)]">
         <LayoutWrapper>{children}</LayoutWrapper>
