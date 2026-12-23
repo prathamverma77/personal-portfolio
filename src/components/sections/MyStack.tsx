@@ -37,50 +37,50 @@ import { FiActivity, FiLayers, FiLock, FiRadio, FiShield } from 'react-icons/fi'
 
 const TechIcons: Record<string, React.JSX.Element> = {
   // Programming Languages
-  JavaScript: <SiJavascript className="w-4 h-4" />,
-  TypeScript: <SiTypescript className="w-4 h-4" />,
-  Python: <SiPython className="w-4 h-4" />,
-  Java: <FaJava className="w-4 h-4" />,
+  JavaScript: <SiJavascript className="w-4 h-4 text-[#C99B00] dark:text-[#F7DF1E]" />,
+  TypeScript: <SiTypescript className="w-4 h-4 text-[#3178C6] dark:text-[#4EA1FF]" />,
+  Python: <SiPython className="w-4 h-4 text-[#3776AB] dark:text-[#5B9BD5]" />,
+  Java: <FaJava className="w-4 h-4 text-[#D9531E] dark:text-[#FB923C]" />,
 
   // Frontend Engineering
-  'React.js': <SiReact className="w-4 h-4" />,
-  'Next.js': <SiNextdotjs className="w-4 h-4" />,
-  'Tailwind CSS': <SiTailwindcss className="w-4 h-4" />,
-  Redux: <SiRedux className="w-4 h-4" />,
-  HTML5: <SiHtml5 className="w-4 h-4" />,
-  CSS3: <SiCss className="w-4 h-4" />,
+  'React.js': <SiReact className="w-4 h-4 text-[#0891B2] dark:text-[#61DAFB]" />,
+  'Next.js': <SiNextdotjs className="w-4 h-4 text-[#18181B] dark:text-[#FFFFFF]" />,
+  'Tailwind CSS': <SiTailwindcss className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />,
+  Redux: <SiRedux className="w-4 h-4 text-[#764ABC] dark:text-[#A855F7]" />,
+  HTML5: <SiHtml5 className="w-4 h-4 text-[#E34F26]" />,
+  CSS3: <SiCss className="w-4 h-4 text-[#1572B6] dark:text-[#38BDF8]" />,
 
   // Backend Engineering
-  'Node.js': <SiNodedotjs className="w-4 h-4" />,
-  Bun: <SiBun className="w-4 h-4" />,
-  'Express.js': <SiExpress className="w-4 h-4" />,
-  FastAPI: <SiFastapi className="w-4 h-4" />,
-  'REST APIs': <TbApi className="w-4 h-4" />,
-  WebSockets: <FiRadio className="w-4 h-4" />,
+  'Node.js': <SiNodedotjs className="w-4 h-4 text-[#2F8530] dark:text-[#4ADE80]" />,
+  Bun: <SiBun className="w-4 h-4 text-[#B45309] dark:text-[#FBF0DF]" />,
+  'Express.js': <SiExpress className="w-4 h-4 text-[#18181B] dark:text-[#E4E4E7]" />,
+  FastAPI: <SiFastapi className="w-4 h-4 text-[#009688] dark:text-[#2DD4BF]" />,
+  'REST APIs': <TbApi className="w-4 h-4 text-[#0D9488] dark:text-[#34D399]" />,
+  WebSockets: <FiRadio className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]" />,
 
   // Databases & Storage
-  PostgreSQL: <SiPostgresql className="w-4 h-4" />,
-  MongoDB: <SiMongodb className="w-4 h-4" />,
-  MySQL: <SiMysql className="w-4 h-4" />,
-  Redis: <SiRedis className="w-4 h-4" />,
-  Prisma: <SiPrisma className="w-4 h-4" />,
-  'Cloudflare R2': <SiCloudflare className="w-4 h-4" />,
+  PostgreSQL: <SiPostgresql className="w-4 h-4 text-[#336791] dark:text-[#60A5FA]" />,
+  MongoDB: <SiMongodb className="w-4 h-4 text-[#3F9142] dark:text-[#4ADE80]" />,
+  MySQL: <SiMysql className="w-4 h-4 text-[#00758F] dark:text-[#38BDF8]" />,
+  Redis: <SiRedis className="w-4 h-4 text-[#DC382D] dark:text-[#F87171]" />,
+  Prisma: <SiPrisma className="w-4 h-4 text-[#0C344B] dark:text-[#E2E8F0]" />,
+  'Cloudflare R2': <SiCloudflare className="w-4 h-4 text-[#E06D10] dark:text-[#F38020]" />,
 
-  // Architecture & Authentication (neutral icons for architectural concepts)
-  Monorepo: <FiLayers className="w-4 h-4" />,
-  Turborepo: <SiTurborepo className="w-4 h-4" />,
-  'Redis Pub/Sub': <FiActivity className="w-4 h-4" />,
-  JWT: <SiJsonwebtokens className="w-4 h-4" />,
-  'OAuth 2.0': <FiLock className="w-4 h-4" />,
-  RBAC: <FiShield className="w-4 h-4" />,
+  // Architecture & Authentication
+  Monorepo: <FiLayers className="w-4 h-4 text-[#4F46E5] dark:text-[#818CF8]" />,
+  Turborepo: <SiTurborepo className="w-4 h-4 text-[#E11D48] dark:text-[#FB7185]" />,
+  'Redis Pub/Sub': <FiActivity className="w-4 h-4 text-[#DC2626] dark:text-[#F87171]" />,
+  JWT: <SiJsonwebtokens className="w-4 h-4 text-[#B820CC] dark:text-[#E879F9]" />,
+  'OAuth 2.0': <FiLock className="w-4 h-4 text-[#059669] dark:text-[#34D399]" />,
+  RBAC: <FiShield className="w-4 h-4 text-[#D97706] dark:text-[#FBBF24]" />,
 
   // Tools & Deployment
-  Docker: <SiDocker className="w-4 h-4" />,
-  Git: <SiGit className="w-4 h-4" />,
-  GitHub: <SiGithub className="w-4 h-4" />,
-  Postman: <SiPostman className="w-4 h-4" />,
-  Vercel: <SiVercel className="w-4 h-4" />,
-  Render: <SiRender className="w-4 h-4" />,
+  Docker: <SiDocker className="w-4 h-4 text-[#2496ED] dark:text-[#38BDF8]" />,
+  Git: <SiGit className="w-4 h-4 text-[#F05032]" />,
+  GitHub: <SiGithub className="w-4 h-4 text-[#181717] dark:text-[#FFFFFF]" />,
+  Postman: <SiPostman className="w-4 h-4 text-[#EF5B25] dark:text-[#FF6C37]" />,
+  Vercel: <SiVercel className="w-4 h-4 text-[#18181B] dark:text-[#FFFFFF]" />,
+  Render: <SiRender className="w-4 h-4 text-[#059669] dark:text-[#46E3B7]" />,
 };
 
 const STACK_CATEGORIES = [

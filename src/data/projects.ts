@@ -70,11 +70,20 @@ export const PROJECTS: Project[] = [
   {
     id: 3,
     title: 'AnonBox — Anonymous Messaging Platform',
-    subtitle: 'Full-Stack Application',
+    subtitle: 'Full-Stack · Security & AI',
     description:
-      'A full-stack anonymous messaging platform that enables users to receive messages through personalized shareable links, with backend API integration and persistent message storage.',
-    tags: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS', 'MongoDB'],
+      'Hardened anonymous messaging platform with email OTP verification, streamed AI message prompts, rate limiting, and brute-force protection across shareable user links.',
+    tags: [
+      'Next.js 16',
+      'TypeScript',
+      'MongoDB',
+      'NextAuth',
+      'Groq AI',
+      'Tailwind CSS',
+      'Zod',
+    ],
     githubUrl: 'https://github.com/prathamverma77/anonbox',
     liveUrl: 'https://anonbox-ruby.vercel.app/',
+    featured: true,
   },
 ];
